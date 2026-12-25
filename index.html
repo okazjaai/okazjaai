@@ -1,112 +1,296 @@
- 
+
+
 <!DOCTYPE html>
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#7020dc">
+<meta name="theme-color" content="#5900bb">
 <title>OkazjaAI – Ty szukasz. AI znajduje.</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f7f5ff;color:#25104d;font-family:Arial,sans-serif}
-header{display:flex;align-items:center;justify-content:space-between;padding:18px 5%;background:white}
-.logo{font-size:29px;font-weight:900;color:#7020dc}
-.logo span{background:#d5ff00;border-radius:9px;padding:4px}
-button{border:0;border-radius:15px;padding:14px 20px;font-size:15px;font-weight:bold;cursor:pointer}
-.primary{background:#d5ff00;color:#30105c}
-.hero{background:linear-gradient(135deg,#401080,#8528ef);color:white;text-align:center;padding:35px 20px;border-radius:0 0 32px 32px}
-h1{font-size:clamp(34px,6vw,58px);margin:18px 0}
-.hero strong{color:#d5ff00}
-.hero p{font-size:18px}
-.visual{width:100%;max-width:380px;border-radius:22px;display:block;margin:0 auto}
-.search{display:flex;max-width:650px;margin:25px auto 10px;background:white;border-radius:18px;padding:6px;gap:6px}
-.search input{width:100%;min-width:0;border:0;padding:14px;font-size:16px;border-radius:12px}
-section{max-width:1100px;margin:auto;padding:25px 20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
-.category{background:white;border-radius:20px;padding:22px 10px;text-align:center;box-shadow:0 4px 18px #40108012;color:#401080}
-.category span{display:block;font-size:34px;margin-bottom:12px}
-.banner{background:#d5ff00;border-radius:24px;padding:25px;text-align:center}
-.purple{background:#7020dc;color:white}
-footer{text-align:center;padding:30px;color:#685b80;font-size:13px}
-.notice{font-size:13px!important;opacity:.85}
-#status{font-size:14px;min-height:20px}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:linear-gradient(145deg,#390080,#7900e8);
+color:white;
+min-height:100vh;
+}
+header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+max-width:1200px;
+margin:auto;
+padding:18px 5%;
+}
+.logo{
+font-size:clamp(25px,6vw,42px);
+font-weight:900;
+font-style:italic;
+letter-spacing:-1px;
+}
+.logo span{
+background:#d5ff00;
+color:#310064;
+border-radius:10px;
+padding:3px 6px;
+}
+button{
+font-family:inherit;
+font-weight:bold;
+cursor:pointer;
+border:0;
+}
+.icons{display:flex;gap:8px}
+.icon{
+background:transparent;
+color:white;
+font-size:24px;
+padding:6px;
+}
+.hero{
+text-align:center;
+padding:8px 18px 20px;
+max-width:950px;
+margin:auto;
+}
+.mascot{
+display:block;
+width:clamp(135px,39vw,210px);
+height:auto;
+margin:0 auto 8px;
+filter:drop-shadow(0 0 18px #b15cff88);
+}
+h1{
+font-size:clamp(32px,7vw,60px);
+line-height:1.05;
+margin:12px 0;
+letter-spacing:-1px;
+}
+h1 strong{color:#d5ff00}
+.subtitle{
+font-size:clamp(15px,4vw,23px);
+margin:14px 0 22px;
+}
+.search{
+display:flex;
+background:white;
+padding:6px;
+border-radius:40px;
+max-width:750px;
+margin:auto;
+gap:5px;
+box-shadow:0 8px 24px #26004444;
+}
+.search input{
+flex:1;
+width:100%;
+min-width:0;
+border:0;
+background:transparent;
+padding:12px;
+font-size:16px;
+border-radius:30px;
+}
+.primary{
+background:#d5ff00;
+color:#310064;
+padding:13px 20px;
+border-radius:30px;
+font-size:16px;
+}
+.regions{
+font-size:clamp(12px,3.5vw,17px);
+font-weight:bold;
+margin:18px 0 8px;
+}
+section{
+max-width:1100px;
+margin:auto;
+padding:15px 18px;
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:10px;
+}
+.category{
+background:white;
+color:#250d45;
+border-radius:20px;
+padding:18px 5px;
+font-size:14px;
+min-height:110px;
+box-shadow:0 6px 20px #26004433;
+}
+.category span{
+display:block;
+font-size:36px;
+margin-bottom:10px;
+}
+.banner{
+background:#ffffff16;
+border:1px solid #ffffff44;
+border-radius:24px;
+padding:24px 18px;
+text-align:center;
+}
+.banner h2{margin-top:0}
+.banner p{line-height:1.5}
+footer{
+text-align:center;
+padding:28px 15px;
+font-size:13px;
+opacity:.8;
+line-height:1.8;
+}
+#status{font-size:14px}
+#status:empty{display:none}
+dialog{
+width:90%;
+max-width:400px;
+border:0;
+border-radius:24px;
+padding:25px;
+color:#310064;
+}
+dialog::backdrop{background:#210040aa}
+.menu{display:grid;gap:12px}
+.menu button{
+padding:14px;
+border-radius:12px;
+background:#f0e5ff;
+color:#310064;
+}
+@media(max-width:600px){
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.category{min-height:95px}
+}
 </style>
 </head>
 <body>
+
 <header>
+<button class="icon" aria-label="Menu" onclick="openMenu()">☰</button>
 <div class="logo">Okazja<span>AI</span></div>
-<button class="primary" onclick="soon()">Zaloguj</button>
+<div class="icons">
+<button class="icon" aria-label="Powiadomienia" onclick="soon('Powiadomienia')">🔔</button>
+<button class="icon" aria-label="Profil" onclick="soon('Profil użytkownika')">👤</button>
+</div>
 </header>
 
 <main>
 <div class="hero">
-<img class="visual" src="file_00000000fd8092468f45f79405a773bb.png" alt="OkazjaAI">
-<h1>Ty szukasz.<br><strong>AI znajduje.</strong></h1>
-<p>Najlepsze okazje w jednym miejscu.</p>
+
+<img class="mascot"
+src="file_000000007434921088df0dceb2abaa19.png"
+alt="Maskotka OkazjaAI">
+
+<h1>Ty szukasz.<br>
+<strong>AI znajduje.</strong></h1>
+
+<p class="subtitle">
+Najlepsze okazje w jednym miejscu.
+</p>
+
 <form class="search" onsubmit="searchAI(event)">
-<input id="query" aria-label="Czego szukasz?" placeholder="Czego szukasz?" required>
+<input id="query" type="search"
+placeholder="Czego szukasz?"
+aria-label="Czego szukasz?" required>
 <button class="primary" type="submit">Szukaj</button>
 </form>
+
+<p class="regions">
+Polska • Europa • UK • Świat
+</p>
 <p id="status" role="status"></p>
-<p class="notice">Polska • Europa • UK • Świat</p>
 </div>
 
-<section>
-<h2>Odkrywaj okazje</h2>
+<section id="categories">
 <div class="grid">
-<button class="category" onclick="category('Nieruchomości')"><span>🏠</span>Nieruchomości</button>
-<button class="category" onclick="category('Działki')"><span>🌍</span>Działki</button>
-<button class="category" onclick="category('Maszyny budowlane')"><span>🚜</span>Maszyny budowlane</button>
-<button class="category" onclick="category('Maszyny rolnicze')"><span>🌾</span>Maszyny rolnicze</button>
-<button class="category" onclick="category('Licytacje')"><span>⚖️</span>Licytacje</button>
-<button class="category" onclick="category('Firmy na sprzedaż')"><span>🏢</span>Firmy na sprzedaż</button>
-<button class="category" onclick="category('Hotele')"><span>🏨</span>Hotele</button>
-<button class="category" onclick="category('Likwidacje')"><span>📦</span>Likwidacje</button>
-<button class="category" onclick="category('Samochody')"><span>🚗</span>Samochody</button>
-<button class="category" onclick="category('Elektronika')"><span>📱</span>Elektronika</button>
+<button class="category" onclick="choose('Nieruchomości')"><span>🏠</span>Nieruchomości</button>
+<button class="category" onclick="choose('Motoryzacja')"><span>🚗</span>Motoryzacja</button>
+<button class="category" onclick="choose('Maszyny budowlane')"><span>🚜</span>Maszyny budowlane</button>
+<button class="category" onclick="choose('Okazje i inne')"><span>🛒</span>Okazje i inne</button>
+<button class="category" onclick="choose('Działki')"><span>🌍</span>Działki</button>
+<button class="category" onclick="choose('Maszyny rolnicze')"><span>🌾</span>Maszyny rolnicze</button>
+<button class="category" onclick="choose('Licytacje')"><span>⚖️</span>Licytacje</button>
+<button class="category" onclick="choose('Firmy na sprzedaż')"><span>🏢</span>Firmy na sprzedaż</button>
+<button class="category" onclick="choose('Hotele')"><span>🏨</span>Hotele</button>
+<button class="category" onclick="choose('Elektronika')"><span>📱</span>Elektronika</button>
+<button class="category" onclick="choose('Likwidacje')"><span>📦</span>Likwidacje</button>
+<button class="category" onclick="choose('Dom i ogród')"><span>🌳</span>Dom i ogród</button>
 </div>
 </section>
 
-<section>
+<section id="agent">
 <div class="banner">
 <h2>Twój osobisty agent AI</h2>
-<p>Powiedz nam, czego szukasz. Po uruchomieniu usługi agent będzie wyszukiwał okazje dla Ciebie.</p>
-<button class="purple" onclick="soon()">Utwórz agenta AI</button>
+<p>Powiedz nam, czego szukasz. Po uruchomieniu usługi AI będzie wyszukiwać okazje dla Ciebie.</p>
+<button class="primary" onclick="soon('Agent AI')">Utwórz agenta AI</button>
 </div>
 </section>
 
-<section>
+<section id="sell">
 <div class="banner">
 <h2>Masz coś na sprzedaż?</h2>
 <p>Dodawaj ogłoszenia za darmo po uruchomieniu platformy.</p>
-<button class="purple" onclick="soon()">+ Dodaj ogłoszenie</button>
+<button class="primary" onclick="soon('Dodawanie ogłoszeń')">+ Dodaj ogłoszenie</button>
 </div>
 </section>
 </main>
 
 <footer>
-<strong>OkazjaAI © 2026</strong><br><br>
+<strong>OkazjaAI © 2026</strong><br>
 Inteligentna platforma ogłoszeniowa<br>
-okazjaai.pl • okazjaai.eu<br><br>
+okazjaai.pl • okazjaai.eu<br>
 Platforma w przygotowaniu
 </footer>
 
+<dialog id="message">
+<h2 id="messageTitle"></h2>
+<p>Ta funkcja jest w przygotowaniu.</p>
+<button class="primary" onclick="document.getElementById('message').close()">OK</button>
+</dialog>
+
+<dialog id="navigation">
+<h2>OkazjaAI</h2>
+<div class="menu">
+<button onclick="go('categories')">Kategorie</button>
+<button onclick="go('agent')">Mój agent AI</button>
+<button onclick="go('sell')">Dodaj ogłoszenie</button>
+<button onclick="document.getElementById('navigation').close();soon('Logowanie')">Zaloguj się</button>
+<button onclick="document.getElementById('navigation').close()">Zamknij</button>
+</div>
+</dialog>
+
 <script>
-function soon(){
-alert('OkazjaAI – funkcja w przygotowaniu.');
+function soon(name){
+document.getElementById('messageTitle').textContent=name;
+document.getElementById('message').showModal();
+}
+function openMenu(){
+document.getElementById('navigation').showModal();
+}
+function go(id){
+document.getElementById('navigation').close();
+document.getElementById(id).scrollIntoView({behavior:'smooth'});
 }
 function searchAI(event){
 event.preventDefault();
-const query=document.getElementById('query').value;
+const q=document.getElementById('query').value.trim();
 document.getElementById('status').textContent=
-'Twoje zapytanie: '+query+'. Wyszukiwarka AI jest w przygotowaniu.';
+'Twoje zapytanie: '+q+'. Wyszukiwarka AI jest w przygotowaniu.';
 }
-function category(name){
+function choose(name){
 const input=document.getElementById('query');
 input.value=name;
 input.scrollIntoView({behavior:'smooth',block:'center'});
 input.focus();
 }
 </script>
+
 </body>
 </html>
