@@ -311,9 +311,16 @@ async function searchAI(event) {
     if (!results.length) {
       status.textContent = data.error || 'Brak ofert';
       return;
-    }
+    }const filteredResults = results.filter(item => {
+  const text = (
+    (item.title || '') + ' ' +
+    (item.snippet || '')
+  ).toLowerCase();
 
-    results.forEach(item => {
+  return /sprzedaż|sprzedam|cena|oferta|for sale|verkauf|te koop|à vendre|€|eur|pln/.test(text);
+});
+
+    filteredResults.forEach(item => {
       const div = document.createElement('div');
       const link = document.createElement('a');
       link.textContent = item.title || 'Zobacz ofertę';
