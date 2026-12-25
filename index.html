@@ -1,76 +1,111 @@
-
- <!DOCTYPE html>
+ 
+<!DOCTYPE html>
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ADDGO AI – Ty szukasz. AI znajduje.</title>
+<meta name="theme-color" content="#7020dc">
+<title>OkazjaAI – Ty szukasz. AI znajduje.</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f7f5ff;color:#25104d;font-family:Arial,sans-serif}
-header{background:#fff;padding:18px 5%;display:flex;align-items:center;justify-content:space-between}
-.logo{font-size:28px;font-weight:900;color:#7020dc}
-.logo span{color:#7020dc;background:#d5ff00;border-radius:8px;padding:4px}
-button{border:0;border-radius:14px;padding:15px 20px;font-size:15px;font-weight:bold;cursor:pointer}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 5%;background:white}
+.logo{font-size:29px;font-weight:900;color:#7020dc}
+.logo span{background:#d5ff00;border-radius:9px;padding:4px}
+button{border:0;border-radius:15px;padding:14px 20px;font-size:15px;font-weight:bold;cursor:pointer}
 .primary{background:#d5ff00;color:#30105c}
-.hero{background:linear-gradient(135deg,#401080,#8528ef);color:white;text-align:center;padding:55px 20px;border-radius:0 0 35px 35px}
-h1{font-size:clamp(34px,6vw,58px);margin:15px 0}
+.hero{background:linear-gradient(135deg,#401080,#8528ef);color:white;text-align:center;padding:35px 20px;border-radius:0 0 32px 32px}
+h1{font-size:clamp(34px,6vw,58px);margin:18px 0}
 .hero strong{color:#d5ff00}
 .hero p{font-size:18px}
-.search{display:flex;max-width:650px;margin:30px auto 10px;background:white;border-radius:18px;padding:6px;gap:6px}
+.visual{width:100%;max-width:380px;border-radius:22px;display:block;margin:0 auto}
+.search{display:flex;max-width:650px;margin:25px auto 10px;background:white;border-radius:18px;padding:6px;gap:6px}
 .search input{width:100%;min-width:0;border:0;padding:14px;font-size:16px;border-radius:12px}
-section{max-width:1100px;margin:auto;padding:28px 20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
-.category{background:white;border-radius:20px;padding:22px 10px;text-align:center;box-shadow:0 4px 18px #4010800d}
+section{max-width:1100px;margin:auto;padding:25px 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.category{background:white;border-radius:20px;padding:22px 10px;text-align:center;box-shadow:0 4px 18px #40108012;color:#401080}
 .category span{display:block;font-size:34px;margin-bottom:12px}
 .banner{background:#d5ff00;border-radius:24px;padding:25px;text-align:center}
+.purple{background:#7020dc;color:white}
 footer{text-align:center;padding:30px;color:#685b80;font-size:13px}
-.notice{font-size:13px;opacity:.85}
+.notice{font-size:13px!important;opacity:.85}
+#status{font-size:14px;min-height:20px}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">ADDGO <span>AI</span></div>
+<div class="logo">Okazja<span>AI</span></div>
 <button class="primary" onclick="soon()">Zaloguj</button>
 </header>
+
+<main>
 <div class="hero">
-<div style="font-size:65px">🤖</div>
+<img class="visual" src="file_00000000fd8092468f45f79405a773bb.png" alt="OkazjaAI">
 <h1>Ty szukasz.<br><strong>AI znajduje.</strong></h1>
-<p>Oszczędzasz czas i pieniądze.</p>
-<div class="search">
-<input id="query" aria-label="Czego szukasz?" placeholder="Czego szukasz?">
-<button class="primary" onclick="soon()">Szukaj</button>
-</div>
+<p>Najlepsze okazje w jednym miejscu.</p>
+<form class="search" onsubmit="searchAI(event)">
+<input id="query" aria-label="Czego szukasz?" placeholder="Czego szukasz?" required>
+<button class="primary" type="submit">Szukaj</button>
+</form>
+<p id="status" role="status"></p>
 <p class="notice">Polska • Europa • Wielka Brytania</p>
 </div>
+
 <section>
 <h2>Odkrywaj okazje</h2>
 <div class="grid">
-<button class="category" onclick="soon()"><span>🏠</span>Nieruchomości</button>
-<button class="category" onclick="soon()"><span>🌍</span>Działki</button>
-<button class="category" onclick="soon()"><span>🚜</span>Maszyny budowlane</button>
-<button class="category" onclick="soon()"><span>🌾</span>Maszyny rolnicze</button>
-<button class="category" onclick="soon()"><span>⚖️</span>Licytacje</button>
-<button class="category" onclick="soon()"><span>💼</span>Firmy na sprzedaż</button>
-<button class="category" onclick="soon()"><span>🏨</span>Hotele</button>
-<button class="category" onclick="soon()"><span>📦</span>Likwidacje</button>
+<button class="category" onclick="category('Nieruchomości')"><span>🏠</span>Nieruchomości</button>
+<button class="category" onclick="category('Działki')"><span>🌍</span>Działki</button>
+<button class="category" onclick="category('Maszyny budowlane')"><span>🚜</span>Maszyny budowlane</button>
+<button class="category" onclick="category('Maszyny rolnicze')"><span>🌾</span>Maszyny rolnicze</button>
+<button class="category" onclick="category('Licytacje')"><span>⚖️</span>Licytacje</button>
+<button class="category" onclick="category('Firmy na sprzedaż')"><span>🏢</span>Firmy na sprzedaż</button>
+<button class="category" onclick="category('Hotele')"><span>🏨</span>Hotele</button>
+<button class="category" onclick="category('Likwidacje')"><span>📦</span>Likwidacje</button>
+<button class="category" onclick="category('Samochody')"><span>🚗</span>Samochody</button>
+<button class="category" onclick="category('Elektronika')"><span>📱</span>Elektronika</button>
 </div>
 </section>
+
+<section>
+<div class="banner">
+<h2>Twój osobisty agent AI</h2>
+<p>Powiedz nam, czego szukasz. Po uruchomieniu usługi agent będzie wyszukiwał okazje dla Ciebie.</p>
+<button class="purple" onclick="soon()">Utwórz agenta AI</button>
+</div>
+</section>
+
 <section>
 <div class="banner">
 <h2>Masz coś na sprzedaż?</h2>
 <p>Dodawaj ogłoszenia za darmo po uruchomieniu platformy.</p>
-<button style="background:#7020dc;color:white" onclick="soon()">+ Dodaj ogłoszenie</button>
+<button class="purple" onclick="soon()">+ Dodaj ogłoszenie</button>
 </div>
 </section>
+</main>
+
 <footer>
-ADDGO AI © 2026<br><br>
+<strong>OkazjaAI © 2026</strong><br><br>
 Inteligentna platforma ogłoszeniowa<br>
+okazjaai.pl • okazjaai.eu<br><br>
 Platforma w przygotowaniu
 </footer>
+
 <script>
 function soon(){
-alert('ADDGO AI – funkcja w przygotowaniu.');
+alert('OkazjaAI – funkcja w przygotowaniu.');
+}
+function searchAI(event){
+event.preventDefault();
+const query=document.getElementById('query').value;
+document.getElementById('status').textContent=
+'Twoje zapytanie: '+query+'. Wyszukiwarka AI jest w przygotowaniu.';
+}
+function category(name){
+const input=document.getElementById('query');
+input.value=name;
+input.scrollIntoView({behavior:'smooth',block:'center'});
+input.focus();
 }
 </script>
 </body>
