@@ -278,11 +278,15 @@ function go(id){
 document.getElementById('navigation').close();
 document.getElementById(id).scrollIntoView({behavior:'smooth'});
 }
-function searchAI(event){
-event.preventDefault();
-const q=document.getElementById('query').value.trim();
-document.getElementById('status').textContent=
-'Twoje zapytanie: '+q+'. Wyszukiwarka AI jest w przygotowaniu.';
+function searchAI(event) {
+  event.preventDefault();
+  const q = document.getElementById('query').value.trim();
+  if (!q) return;
+  document.getElementById('status').textContent =
+    'Wyszukiwanie ofert: ' + q;
+  window.location.href =
+    'https://www.google.com/search?q=' +
+    encodeURIComponent(q + ' oferty sprzedaży');
 }
 function choose(name){
 const input=document.getElementById('query');
