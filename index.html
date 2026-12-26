@@ -207,6 +207,13 @@ color:#310064;
 .offer-grid .offer-placeholder{width:100%;padding:12px}
 .offer-card.featured .offer-content img{width:45%;height:210px}
 @media(max-width:500px){.offer-card.featured .offer-content img{width:100%;height:210px}.offer-grid .offer-content img{height:105px}.offer-grid .offer-snippet{display:none}}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.category{background:linear-gradient(145deg,#ffffff10,#21004444);color:white;border:1px solid #a34ce8;border-radius:14px;padding:9px 3px;min-height:82px;font-size:clamp(10px,2.7vw,14px);line-height:1.15;overflow-wrap:anywhere;box-shadow:none}
+.category span{margin:0 auto 6px;line-height:0;color:#fff}
+.category svg{width:29px;height:29px}
+.category:nth-child(3n) span,.category:nth-child(5n) span{color:#d5ff00}
+.category:hover,.category:focus-visible{border-color:#d5ff00;outline:1px solid #d5ff00}
+@media(min-width:601px){.category{min-height:96px}.category svg{width:36px;height:36px}}
 </style>
 </head>
 <body>
@@ -249,18 +256,18 @@ Polska • Europa • UK • Świat
 
 <section id="categories">
 <div class="grid">
-<button class="category" onclick="choose('Nieruchomości')"><span>🏠</span>Nieruchomości</button>
-<button class="category" onclick="choose('Motoryzacja')"><span>🚗</span>Motoryzacja</button>
-<button class="category" onclick="choose('Maszyny budowlane')"><span>🚜</span>Maszyny budowlane</button>
-<button class="category" onclick="choose('Okazje i inne')"><span>🛒</span>Okazje i inne</button>
-<button class="category" onclick="choose('Działki')"><span>🌍</span>Działki</button>
-<button class="category" onclick="choose('Maszyny rolnicze')"><span>🌾</span>Maszyny rolnicze</button>
-<button class="category" onclick="choose('Licytacje')"><span>⚖️</span>Licytacje</button>
-<button class="category" onclick="choose('Firmy na sprzedaż')"><span>🏢</span>Firmy na sprzedaż</button>
-<button class="category" onclick="choose('Hotele')"><span>🏨</span>Hotele</button>
-<button class="category" onclick="choose('Elektronika')"><span>📱</span>Elektronika</button>
-<button class="category" onclick="choose('Likwidacje')"><span>📦</span>Likwidacje</button>
-<button class="category" onclick="choose('Dom i ogród')"><span>🌳</span>Dom i ogród</button>
+<button class="category" onclick="choose('Nieruchomości')"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 3 21 10 M5 9v12h14V9 M10 21v-7h4v7"/></svg></span>Nieruchomości</button>
+<button class="category" onclick="choose('Motoryzacja')"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16v-5l3-6h12l3 6v5H3 M5 16v3 M19 16v3 M3 11h18 M6 14h2 M16 14h2"/></svg></span>Motoryzacja</button>
+<button class="category" onclick="choose('Maszyny budowlane')"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h11v3H3z M5 18v-6h6v6 M11 12l5-8 3 1 2 10 M21 15l-4 3h5"/></svg></span>Maszyny budowlane</button>
+<button class="category" onclick="choose('Okazje i inne')"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 12h12l2-9H6 M9 20h.1 M19 20h.1"/></svg></span>Okazje i inne</button>
+<button class="category" onclick="choose('Działki')"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 11 7 11s7-6 7-11a7 7 0 0 0-7-7z M12 7a2 2 0 1 0 0 4 2 2 0 0 0 0-4 M3 21h18"/></svg></span>Działki</button>
+<button class="category" onclick="choose('Maszyny rolnicze')"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16a4 4 0 1 0 8 0 4 4 0 0 0-8 0 M17 17a3 3 0 1 0 6 0 3 3 0 0 0-6 0 M7 12V4h7v8h6v2 M11 4v8 M14 8h4"/></svg></span>Maszyny rolnicze</button>
+<button class="category" onclick="choose('Licytacje')"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3l8 8-4 4-8-8z M14 13l8 8 M2 21h12"/></svg></span>Licytacje</button>
+<button class="category" onclick="choose('Firmy na sprzedaż')"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V3h16v19 M2 22h20 M8 7h2 M14 7h2 M8 11h2 M14 11h2 M8 15h2 M14 15h2 M10 22v-4h4v4"/></svg></span>Firmy na sprzedaż</button>
+<button class="category" onclick="choose('Hotele')"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V5 M21 20v-9 M3 16h18 M3 10h6v6 M9 10h9a3 3 0 0 1 3 3v3"/></svg></span>Hotele</button>
+<button class="category" onclick="choose('Elektronika')"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z M10 18h4"/></svg></span>Elektronika</button>
+<button class="category" onclick="choose('Likwidacje')"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 22 7v10l-10 5-10-5V7z M2 7l10 5 10-5 M12 12v10 M7 4l10 5"/></svg></span>Likwidacje</button>
+<button class="category" onclick="choose('Dom i ogród')"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V12 M12 15C3 15 2 8 2 3c8 0 12 5 10 12 M12 12c0-7 5-10 10-10 0 7-3 10-10 10"/></svg></span>Dom i ogród</button>
 </div>
 </section>
 
