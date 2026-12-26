@@ -195,6 +195,18 @@ color:#310064;
 .offer-snippet {font-size:14px;line-height:1.45;color:#455065}
 .offer-details a {display:inline-block;margin-top:8px;color:#470096;font-weight:800}
 @media(max-width:500px){.offer-content{flex-direction:column}.offer-content img{width:100%;height:180px}}
+#status .offer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:transparent;padding:0}
+.offer-grid .offer-card{margin:0;padding:12px}
+.offer-grid .offer-content{flex-direction:column;gap:8px}
+.offer-grid .offer-content img{width:100%;height:130px}
+.offer-grid .offer-details h3{font-size:15px}
+.offer-grid .offer-price{font-size:17px}
+.offer-meta{font-size:13px;color:#455065;overflow-wrap:anywhere}
+.offer-details a{background:#5900bb;color:white!important;padding:10px 12px;border-radius:12px;text-decoration:none;font-size:14px!important}
+.offer-placeholder{background:#f0e5ff;color:#5900bb;border-radius:12px;padding:24px;text-align:center;min-width:100px}
+.offer-grid .offer-placeholder{width:100%;padding:12px}
+.offer-card.featured .offer-content img{width:45%;height:210px}
+@media(max-width:500px){.offer-card.featured .offer-content img{width:100%;height:210px}.offer-grid .offer-content img{height:105px}.offer-grid .offer-snippet{display:none}}
 </style>
 </head>
 <body>
@@ -323,7 +335,7 @@ function offerPrice(item) {
   const raw = item.price ?? item.extracted_price ?? item.price_str;
   if (typeof raw === 'number') return raw.toLocaleString('pl-PL');
   if (typeof raw === 'string') return raw.trim().slice(0, 80);
-  const match = (item.title || '').match(/(?:€|EUR|PLN|zł)\\s*[\\d., ]+|[\\d., ]+\\s*(?:€|EUR|PLN|zł)/i);
+  const match = (item.title || '').match(/(?:€|EUR|PLN|zł)\s*[\d., ]+|[\d., ]+\s*(?:€|EUR|PLN|zł)/i);
   return match ? match[0].trim() : '';
 }
 function makeOfferCard(item, featured) {
@@ -332,7 +344,7 @@ function makeOfferCard(item, featured) {
   if (featured) {
     const tag = document.createElement('div');
     tag.className = 'offer-tag';
-    tag.textContent = '⭐ Najlepsza znaleziona oferta';
+    tag.textContent = '⭐ Najwyżej dopasowana oferta';
     card.appendChild(tag);
   }
   const content = document.createElement('div');
@@ -344,9 +356,9 @@ function makeOfferCard(item, featured) {
     img.alt = '';
     img.loading = 'lazy';
     img.referrerPolicy = 'no-referrer';
-    img.onerror = () => img.remove();
+    img.onerror = () => { const p = document.createElement('div'); p.className = 'offer-placeholder'; p.textContent = '📷 Brak zdjęcia'; img.replaceWith(p); };
     content.appendChild(img);
-  }
+  } else { const p = document.createElement('div'); p.className = 'offer-placeholder'; p.textContent = '📷 Brak zdjęcia'; content.appendChild(p); }
   const details = document.createElement('div');
   details.className = 'offer-details';
   const heading = document.createElement('h3');
@@ -359,6 +371,13 @@ function makeOfferCard(item, featured) {
     priceEl.textContent = price;
     details.appendChild(priceEl);
   }
+  const meta = document.createElement('p');
+  meta.className = 'offer-meta';
+  const location = item.location || item.city || item.address;
+  const source = new URL(safeUrl(item.link || item.url)).hostname;
+  meta.textContent = (typeof location === 'string' ? '📍 ' + location + ' · ' : '') + '🌐 ' + source;
+  details.appendChild(meta);
+  if (!price) { const p = document.createElement('p'); p.className = 'offer-meta'; p.textContent = 'Cena w ogłoszeniu'; details.appendChild(p); }
   if (item.snippet) {
     const snippet = document.createElement('p');
     snippet.className = 'offer-snippet';
@@ -401,7 +420,16 @@ async function searchAI(event) {
     const heading = document.createElement('h2');
     heading.textContent = 'Znalezione oferty (' + unique.length + ')';
     status.appendChild(heading);
-    unique.forEach((item, index) => status.appendChild(makeOfferCard(item, index === 0)));
+    status.appendChild(makeOfferCard(unique[0], true));
+    if (unique.length > 1) {
+      const more = document.createElement('h2');
+      more.textContent = 'Pozostałe oferty';
+      status.appendChild(more);
+      const grid = document.createElement('div');
+      grid.className = 'offer-grid';
+      unique.slice(1).forEach(item => grid.appendChild(makeOfferCard(item, false)));
+      status.appendChild(grid);
+    }
   } catch (error) {
     status.textContent = 'Błąd połączenia: ' + error.message;
   }
