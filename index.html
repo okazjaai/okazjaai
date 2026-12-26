@@ -181,7 +181,21 @@ color:#310064;
   font-size: 18px;
   font-weight: bold;
   line-height: 1.5;
-}</style>
+}
+#status {max-width:850px;margin:20px auto;text-align:left}
+#status h2 {text-align:center}
+.offer-card {background:#fff;color:#172033;border-radius:18px;margin:14px 0;padding:16px;box-shadow:0 6px 20px #20004433;overflow:hidden}
+.offer-card.featured {border:3px solid #d5ff00;padding:13px}
+.offer-tag {font-weight:800;color:#470096;margin-bottom:12px}
+.offer-content {display:flex;gap:16px;align-items:flex-start}
+.offer-content img {width:160px;height:120px;object-fit:cover;border-radius:12px;flex-shrink:0;background:#eee}
+.offer-details {min-width:0;flex:1}
+.offer-details h3 {margin:0 0 8px;font-size:19px;overflow-wrap:anywhere}
+.offer-price {font-size:21px;font-weight:800;color:#4900a0;margin:6px 0}
+.offer-snippet {font-size:14px;line-height:1.45;color:#455065}
+.offer-details a {display:inline-block;margin-top:8px;color:#470096;font-weight:800}
+@media(max-width:500px){.offer-content{flex-direction:column}.offer-content img{width:100%;height:180px}}
+</style>
 </head>
 <body>
 
@@ -218,7 +232,7 @@ aria-label="Czego szukasz?" required>
 <p class="regions">
 Polska • Europa • UK • Świat
 </p>
-<p id="status" role="status"></p>
+<div id="status" role="status" aria-live="polite"></div>
 </div>
 
 <section id="categories">
@@ -256,7 +270,7 @@ Polska • Europa • UK • Świat
 </main>
 
 <footer>
-<strong>OkazjaAI © 2026</strong><br>
+<strong>ADDGO AI © 2026</strong><br>
 Inteligentna platforma ogłoszeniowa<br>
 okazjaai.pl • okazjaai.eu<br>
 Platforma w przygotowaniu
@@ -269,7 +283,7 @@ Platforma w przygotowaniu
 </dialog>
 
 <dialog id="navigation">
-<h2>OkazjaAI</h2>
+<h2>ADDGO AI</h2>
 <div class="menu">
 <button onclick="go('categories')">Kategorie</button>
 <button onclick="go('agent')">Mój agent AI</button>
@@ -291,74 +305,103 @@ function go(id){
 document.getElementById('navigation').close();
 document.getElementById(id).scrollIntoView({behavior:'smooth'});
 }
+function safeUrl(value) {
+  try {
+    const u = new URL(value);
+    return ['https:', 'http:'].includes(u.protocol) ? u.href : null;
+  } catch { return null; }
+}
+function offerImage(item) {
+  const candidates = [item.thumbnail, item.image, item.image_url, item.thumbnail_url];
+  for (const candidate of candidates) {
+    const url = safeUrl(typeof candidate === 'string' ? candidate : candidate?.url);
+    if (url) return url;
+  }
+  return null;
+}
+function offerPrice(item) {
+  const raw = item.price ?? item.extracted_price ?? item.price_str;
+  if (typeof raw === 'number') return raw.toLocaleString('pl-PL');
+  if (typeof raw === 'string') return raw.trim().slice(0, 80);
+  const match = (item.title || '').match(/(?:€|EUR|PLN|zł)\\s*[\\d., ]+|[\\d., ]+\\s*(?:€|EUR|PLN|zł)/i);
+  return match ? match[0].trim() : '';
+}
+function makeOfferCard(item, featured) {
+  const card = document.createElement('article');
+  card.className = 'offer-card' + (featured ? ' featured' : '');
+  if (featured) {
+    const tag = document.createElement('div');
+    tag.className = 'offer-tag';
+    tag.textContent = '⭐ Najlepsza znaleziona oferta';
+    card.appendChild(tag);
+  }
+  const content = document.createElement('div');
+  content.className = 'offer-content';
+  const image = offerImage(item);
+  if (image) {
+    const img = document.createElement('img');
+    img.src = image;
+    img.alt = '';
+    img.loading = 'lazy';
+    img.referrerPolicy = 'no-referrer';
+    img.onerror = () => img.remove();
+    content.appendChild(img);
+  }
+  const details = document.createElement('div');
+  details.className = 'offer-details';
+  const heading = document.createElement('h3');
+  heading.textContent = item.title || 'Zobacz ofertę';
+  details.appendChild(heading);
+  const price = offerPrice(item);
+  if (price) {
+    const priceEl = document.createElement('p');
+    priceEl.className = 'offer-price';
+    priceEl.textContent = price;
+    details.appendChild(priceEl);
+  }
+  if (item.snippet) {
+    const snippet = document.createElement('p');
+    snippet.className = 'offer-snippet';
+    snippet.textContent = String(item.snippet).slice(0, 220);
+    details.appendChild(snippet);
+  }
+  const a = document.createElement('a');
+  a.href = safeUrl(item.link || item.url);
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  a.textContent = 'Zobacz ogłoszenie →';
+  details.appendChild(a);
+  content.appendChild(details);
+  card.appendChild(content);
+  return card;
+}
 async function searchAI(event) {
   event.preventDefault();
-
   const q = document.getElementById('query').value.trim();
   if (!q) return;
-
   const status = document.getElementById('status');
+  status.replaceChildren();
   status.textContent = 'Wyszukiwanie ofert...';
-
   try {
-    const response = await fetch(
-      'https://zscwpmmietsimqvfqjzu.supabase.co/functions/v1/hyper-task',
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ query: q })
-      }
-    );
-
-    if (!response.ok) {
-      throw new Error('HTTP ' + response.status);
-    }
-
-    const data = await response.json();
-    status.textContent = '';
-
-    const results = data.results || data.organic_results || [];
-
-    if (!results.length) {
-      status.textContent = data.error || 'Brak ofert';
-      return;
-    }const filteredResults = results.filter(item => {
-  const text = (
-    (item.title || '') + ' ' +
-    (item.snippet || '')
-  ).toLowerCase();
-
-  return /sprzedaż|sprzedam|cena|oferta|for sale|verkauf|te koop|à vendre|€|eur|pln/.test(text);
-});
-
-    filteredResults.forEach(item => {
-      const div = document.createElement('div');
-      const link = document.createElement('a');
-      link.textContent = item.title || 'Zobacz ofertę';
-
-      const url = new URL(item.link || item.url);
-      if (!['https:', 'http:'].includes(url.protocol)) return;
-
-      link.href = url.href;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      div.style.padding = '18px';
-div.style.background = '#ffffff';
-div.style.color = '#172033';
-div.style.borderRadius = '12px';
-div.style.marginBottom = '14px';
-div.style.border = '1px solid #dddddd';
-div.style.boxShadow = '0 4px 12px rgba(0,0,0,0.12)';
-link.style.color = '#172033';
-link.style.fontSize = '18px';
-link.style.fontWeight = '700';
-link.style.textDecoration = 'none';
-      div.appendChild(link);
-      status.appendChild(div);
+    const response = await fetch('https://zscwpmmietsimqvfqjzu.supabase.co/functions/v1/hyper-task', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({query: q})
     });
-
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const data = await response.json();
+    const results = Array.isArray(data) ? data : (Array.isArray(data.results) ? data.results : (Array.isArray(data.organic_results) ? data.organic_results : []));
+    const valid = results.filter(item => item && safeUrl(item.link || item.url));
+    const unique = [...new Map(valid.map(item => [safeUrl(item.link || item.url), item])).values()];
+    status.replaceChildren();
+    if (!unique.length) {
+      status.textContent = data.error || 'Nie znaleziono ofert z prawidłowym linkiem.';
+      return;
+    }
+    const heading = document.createElement('h2');
+    heading.textContent = 'Znalezione oferty (' + unique.length + ')';
+    status.appendChild(heading);
+    unique.forEach((item, index) => status.appendChild(makeOfferCard(item, index === 0)));
   } catch (error) {
     status.textContent = 'Błąd połączenia: ' + error.message;
   }
